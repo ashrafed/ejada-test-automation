@@ -1,0 +1,21 @@
+# Build output
+target/
+
+# SHAFT and Allure output
+allure-report/
+allure-results/
+execution-summary/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS
+.DS_Store
+allurerc.yaml
+generate_allure_report.*
+performanceReport/

@@ -1,0 +1,15 @@
+{
+  "validUser": {
+    "username": "standard_user",
+    "password": "secret_sauce"
+  },
+  "customer": {
+    "firstName": "Ashraf",
+    "lastName": "Ali",
+    "postalCode": "11511"
+  },
+  "expectedMessages": {
+    "thankYou": "Thank you for your order!",
+    "orderDispatched": "Your order has been dispatched"
+  }
+}
