@@ -1,4 +1,4 @@
-package Mobile.base;
+package mobile.base;
 
 import com.shaft.driver.SHAFT;
 import com.shaft.properties.PropertyCatalog;

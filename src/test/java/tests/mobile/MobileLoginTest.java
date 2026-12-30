@@ -1,16 +1,14 @@
-package tests.Mobile;
+package tests.mobile;
 
 import com.shaft.driver.SHAFT;
 import io.qameta.allure.Description;
-import Mobile.base.MobileBase;
-import Mobile.login.LoginScreen;
-import Mobile.products.ProductsScreen;
+import mobile.base.MobileBase;
+import mobile.login.LoginScreen;
+import mobile.products.ProductsScreen;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
-
-import static com.shaft.properties.internal.Properties.mobile;
 
 public class MobileLoginTest extends MobileBase {
     private SHAFT.TestData.JSON testData;

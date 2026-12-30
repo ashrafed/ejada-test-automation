@@ -1,4 +1,4 @@
-package Mobile.login;
+package mobile.login;
 
 import com.shaft.driver.SHAFT;
 import io.appium.java_client.AppiumBy;

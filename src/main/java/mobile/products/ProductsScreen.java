@@ -1,4 +1,4 @@
-package Mobile.products;
+package mobile.products;
 
 import com.shaft.driver.SHAFT;
 import org.openqa.selenium.By;
