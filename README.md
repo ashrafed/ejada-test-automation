@@ -18,7 +18,7 @@ Ejada is one Java framework that tests **APIs, websites and mobile apps**. All t
 |---|---|---|---|
 | API | [Simple Books API](https://github.com/vdespa/introduction-to-postman-course/blob/main/simple-books-api.md) | REST Assured | 23 |
 | Web | [SauceDemo](https://www.saucedemo.com) | Selenium | 6 |
-| mobile | [Sauce Labs sample Android app](https://github.com/saucelabs/sample-app-mobile) | Appium | 3 |
+| Mobile | [Sauce Labs sample Android app](https://github.com/saucelabs/sample-app-mobile) | Appium | 3 |
 
 ## Demo
 
@@ -43,7 +43,7 @@ The checkout test runs in Chrome, then the Allure report opens by itself.
 | Maven | 3.9 or newer | Everything | `mvn -version` |
 | Node.js | 24 LTS | Allure report and Appium | `node -v` |
 | Chrome or Firefox | Current | Web tests | |
-| Android SDK, emulator and Appium | See [mobile setup](#mobile-setup) | mobile tests | `adb devices` |
+| Android SDK, emulator and Appium | See [Mobile setup](#mobile-setup) | Mobile tests | `adb devices` |
 
 ```bash
 git clone https://github.com/ashrafed/ejada-test-automation.git
@@ -60,7 +60,7 @@ The first run downloads the libraries, so it takes longer. If Appium is not runn
 | All platforms | `mvn clean test` |
 | API only | `mvn clean test "-DtestType=apis"` |
 | Web only | `mvn clean test "-DtestType=web"` |
-| mobile only | `mvn clean test "-DtestType=mobile"` |
+| Mobile only | `mvn clean test "-DtestType=mobile"` |
 | Web on Firefox | `mvn clean test "-DtestType=web" "-DtargetBrowserName=firefox"` |
 | Web without a browser window | `mvn clean test "-DtestType=web" "-DheadlessExecution=true"` |
 | One class | `mvn clean test "-Dtest=CheckoutTest"` |
@@ -97,7 +97,7 @@ SHAFT Engine is the latest release at the time of writing. Selenium, Appium, RES
         |                |                |
     API classes     Page classes    Screen classes     Requests, locators, actions
         |                |                |
-    API tests        Web tests      mobile tests       Test data and assertions
+    API tests        Web tests      Mobile tests       Test data and assertions
         |                |                |
         +----------------+----------------+
                          |
@@ -108,7 +108,7 @@ SHAFT Engine is the latest release at the time of writing. Selenium, Appium, RES
 
 Every platform has the same three layers:
 
-| Layer | API | Web | mobile |
+| Layer | API | Web | Mobile |
 |---|---|---|---|
 | Base: shared setup | `ApiBase` | `WebBase` | `MobileBase` |
 | `src/main`: how to do it | `OrdersApi` | `LoginPage` | `LoginScreen` |
@@ -175,7 +175,7 @@ src
 | Login data is in JSON, and one test runs once for each data set | A new case needs new data, not a new test |
 | The most expensive products are found by reading the prices | The test still works if products or prices change |
 | API updates and deletes are followed by a GET | It proves that the change was saved, not only accepted |
-| mobile tests are skipped without Appium | Anyone can run the project, even without an emulator |
+| Mobile tests are skipped without Appium | Anyone can run the project, even without an emulator |
 | TestNG is fixed at 7.12.0 | IntelliJ IDEA 2026.2 cannot start tests with 7.13.0 |
 
 ## Configuration
@@ -210,7 +210,7 @@ A CI server needs no code change. It runs the same Maven command and passes its 
 mvn clean test "-DtestType=$TEST_TYPE" "-DtargetBrowserName=$BROWSER" "-DbaseURL=$BASE_URL" "-DheadlessExecution=true" "-DopenReportAfterRun=false"
 ```
 
-**mobile in CI.** The server also needs an emulator or a device farm. Pass its address with `-DappiumServer`, as `host:port`.
+**Mobile in CI.** The server also needs an emulator or a device farm. Pass its address with `-DappiumServer`, as `host:port`.
 
 ## Test coverage
 
@@ -236,7 +236,7 @@ mvn clean test "-DtestType=$TEST_TYPE" "-DtargetBrowserName=$BROWSER" "-DbaseURL
 | Valid login | The products page opens |
 | Buy the two most expensive products | Cart content, total before taxes, overview URL, thank you and dispatch messages |
 
-### mobile: 3 test runs
+### Mobile: 3 test runs
 
 | Scenario | Checks |
 |---|---|
@@ -247,7 +247,7 @@ mvn clean test "-DtestType=$TEST_TYPE" "-DtargetBrowserName=$BROWSER" "-DbaseURL
 
 SHAFT creates one HTML file in `allure-report` after every run, and `ReportOpener` opens it in the default browser on Windows, macOS or Linux. For every test it shows the steps, the screenshots or API requests and responses, and the expected and actual values when a test fails.
 
-## mobile setup
+## Mobile setup
 
 Do this once:
 
@@ -274,7 +274,7 @@ The APK is included in the project, and Appium installs it on the device.
 
 The design sets no limit on the number of tests, pages or APIs. Each new feature follows the same steps:
 
-| Step | API | Web | mobile |
+| Step | API | Web | Mobile |
 |---|---|---|---|
 | 1. Add the class in `src/main` | `UsersApi` in `apis` | `ProfilePage` in `web.profile` | `ProfileScreen` in `mobile.profile` |
 | 2. Add the data | In the test | JSON in `testDataFiles/web` | JSON in `testDataFiles/mobile` |
@@ -286,7 +286,7 @@ The design sets no limit on the number of tests, pages or APIs. Each new feature
 |---|---|
 | `release version 25 not supported` | Maven uses an older Java. Set `JAVA_HOME` to JDK 25 or newer |
 | `The Allure report was not created` | Install Node.js, restart the terminal or IDE, and run again |
-| mobile tests are skipped | Start the server with the command `appium` |
+| Mobile tests are skipped | Start the server with the command `appium` |
 | `no Android device is connected` | Start the emulator and check `adb devices` |
 | API or web tests fail with a connection error | Check that the URLs in `custom.properties` open in your browser |
 
